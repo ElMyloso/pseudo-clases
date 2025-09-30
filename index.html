@@ -1,62 +1,238 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Pseudoclase</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-  </head>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pseudoclases</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
 
-  <body>
-    <h1>Pseudoclase</h1>
-    <div class="container-fluid">
-        <div class="row">
-            <div class="col-4">
-                <h2>Pseudoclase</h2>
-                <a href="" class="btn btn-primary cambio">
-                    boton</a>
-            </div>
-            <div class="col-4">
-                <h2>Pseudoclase</h2>
-                <a href="" class="btn btn-primary cambio">
-                    boton</a>
-            </div>
-            <div class="col-4">
-                <h2>Pseudoclase</h2>
-                <a href="" class="btn btn-primary cambio">
-                    boton</a>
-            </div>
-            <div class="col-4">
-                <h2>Pseudoclase</h2>
-                <a href="" class="btn btn-primary cambio">
-                    boton</a>
-            </div>
-            <div class="col-4">
-                <h2>Pseudoclase</h2>
-                <a href="" class="btn btn-primary cambio">
-                    boton</a>
-            </div>
-            <div class="col-4">
-                <h2>Pseudoclase</h2>
-                <a href="" class="btn btn-primary cambio">
-                    boton</a>
-            </div>
-            <div class="col-4">
-                <h2>Pseudoclase</h2>
-                <a href="" class="btn btn-primary cambio">
-                    boton</a>
-            </div>
-            <div class="col-4">
-                <h2>Pseudoclase</h2>
-                <a href="" class="btn btn-primary cambio">
-                    boton</a>
-            </div>
-            <div class="col-4"><h2>Pseudoclase</h2>
-                <a href="" class="btn btn-primary cambio">
-                    boton</a>
-            </div>
+  <style>
+    body {
+      background-color: rgb(218, 218, 218);
+      font-family:Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    }  
+
+    
+
+    .select {
+      margin: 8px;
+    }
+    
+    input[type="radio"], input[type="checkbox"] {
+      margin-right: 8px;
+      transform: scale(1.1);
+    }
+
+   
+
+    input:checked + label {
+      color: red;
+      font-weight: 500;
+    }
+    
+    input[type="radio"]:checked {
+      box-shadow: 0 0 0 3px orange;
+    }
+    
+    input[type="checkbox"]:checked {
+      box-shadow: 0 0 0 3px hotpink;
+    }
+    
+   
+
+    input:invalid {
+      background-color: #ffdddd;
+    }
+
+    form:invalid {
+      border: 5px solid #ffdddd;
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    input:valid {
+      background-color: #ddffdd;
+    }
+
+    form:valid {
+      border: 5px solid #ddffdd;
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    input:required {
+      border-color: #800000;
+      border-width: 3px;
+    }
+
+    input:required:invalid {
+      border-color: #c00000;
+    }
+
+    li {
+      list-style: none;
+      margin-bottom: 1em;
+    }
+
+    input:in-range {
+      background-color: rgba(0, 255, 0, 0.25);
+    }
+
+    input:out-of-range {
+      background-color: rgba(255, 0, 0, 0.25);
+      border: 2px solid red;
+    }
+
+   
+
+    input:out-of-range + label::after {
+      content: " ¡fuera de rango!";
+      color: red;
+      font-weight: 500;
+    }
+
+    #fullscreen {
+      transition: all 0.3s ease;
+    }
+
+    #fullscreen:fullscreen {
+      padding: 42px;
+      background-color: pink;
+      border: 2px solid #f00;
+      font-size: 200%;
+    }
+
+    #fullscreen:fullscreen > h1 {
+      color: red;
+    }
+
+    #fullscreen:fullscreen > p {
+      color: darkred;
+    }
+
+    #fullscreen:fullscreen > button {
+      display: none;
+    }
+
+    button {
+      background: #3b82f6;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    button:hover {
+      background: #eb2525;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container py-4">
+    <h1 class="text-center mb-4">Pseudoclases</h1>
+    
+    <div class="row g-4">
+      <!-- Hover -->
+      <div class="col-md-4 borde">
+        <h2>Pseudoclases hover</h2>
+        <a href="#" class="btn btn-primary cambio">Botón</a> 
+      </div>
+
+      <!-- Default -->
+      <div class="col-md-4 borde">
+        <h2>Pseudoclases default</h2>
+        <input type="radio" name="season" id="spring" />
+        <label for="spring">Sopas</label>
+        <input type="radio" name="season" id="summer" checked />
+        <label for="summer">Popetas</label>
+        <input type="radio" name="season" id="fall" />
+        <label for="fall">Miel</label>
+        <input type="radio" name="season" id="winter" />
+        <label for="winter">Bonjo</label>
+      </div>
+
+      <!-- Enabled -->
+      <div class="col-md-4 borde">
+        <h2>Pseudoclases enabled</h2>
+        <form action="url_of_form">
+          <label for="FirstField">Primer campo (habilitado):</label>
+          <input type="text" id="FirstField" value="Lorem" /><br />
+          <label for="SecondField">Segundo campo (deshabilitado):</label>
+          <input type="text" id="SecondField" value="Ipsum" disabled /><br />
+          <input type="button" value="Enviar" />
+        </form>        
+      </div>
+
+      <!-- Fullscreen -->
+      <div class="col-md-4 borde">
+        <div id="fullscreen">
+          <h2>Pseudoclases fullscreen</h2>
+          <p>Este texto se pondrá grande y rojo en pantalla completa.</p>
+          <button id="fullscreen-button">Entrar en pantalla completa</button>
         </div>
+      </div>
+
+      <!-- Checked -->
+      <div class="col-md-4 borde select">
+        <h2>Pseudoclases checked</h2>
+        <input type="radio" name="my-input" id="yes" />
+        <label for="yes">Yes</label>
+        <input type="radio" name="my-input" id="no" />
+        <label for="no">No</label>
+        <select name="my-select" id="fruit">
+          <option value="opt1">ElSas</option>
+          <option value="opt2">Pcss</option>
+          <option value="opt3">KKKKKK</option>
+        </select>
+      </div>
+
+      <!-- Indeterminate -->
+      <div class="col-md-4 borde">
+        <h2>Pseudoclases indeterminate</h2>
+        <input type="checkbox" id="checkbox" />
+        <label for="checkbox">SAPAPITAS</label><br />
+        <input type="radio" id="radio" />
+        <label for="radio">NOPAPITAS</label>
+      </div>
+
+      <!-- Out-of-range -->
+      <div class="col-md-4 borde">
+        <h2>Pseudoclases out-of-range</h2>
+        <form id="form1">
+          <ul>
+            Los valores entre 1 y 10 son válidos.
+            <li>
+              <input id="value1" name="value1" type="number" placeholder="1 a 10" min="1" max="10" value="12" />
+              <label for="value1">Tu valor está</label>
+            </li>
+          </ul>
+        </form>        
+      </div>
+
+      <!-- Invalid -->
+      <div class="col-md-4 borde">
+        <h2>Pseudoclases invalid</h2>
+        <form>
+          <label for="url_input">Ingresa una URL:</label>
+          <input type="url" id="url_input" />
+          <br /><br />
+          <label for="email_input">Introduzca una dirección de correo:</label>
+          <input type="email" id="email_input" required />
+        </form>
+      </div>
+
+      <!-- Focus -->
+      <div class="col-md-4 borde">
+        <h2>Pseudoclases focus</h2>
+        <input class="red-input" value="Pop" /><br />
+        <input class="blue-input" value="Rock" />
+      </div>
     </div>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
-  </body>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
 </html>
